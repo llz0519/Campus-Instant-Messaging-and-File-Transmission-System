@@ -1,0 +1,22 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+.pytest_cache/
+
+# PyInstaller
+build/
+dist/
+*.spec
+
+# Runtime data (auto-generated at startup)
+data/
+
+# IDE / editor temp files
+.vscode/
+.idea/
+*.swp
+*~

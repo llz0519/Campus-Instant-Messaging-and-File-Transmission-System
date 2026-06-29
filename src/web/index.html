@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>校园即时通信与文件传输系统</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section id="loginPanel" class="login-panel">
+        <div class="login-card">
+          <h1>校园即时通信</h1>
+          <p id="clientModeHint">WebSocket 客户端</p>
+          <div class="server-connect">
+            <input id="serverHostInput" autocomplete="off" placeholder="服务器地址，如 127.0.0.1" />
+            <button id="connectServerBtn" class="secondary">连接服务器</button>
+          </div>
+          <input id="usernameInput" autocomplete="username" placeholder="用户名" />
+          <input id="passwordInput" autocomplete="current-password" type="password" placeholder="密码" />
+          <div class="login-actions">
+            <button id="loginBtn">登录</button>
+            <button id="registerBtn" class="secondary">注册</button>
+          </div>
+          <div id="loginStatus" class="status">正在连接服务器...</div>
+        </div>
+      </section>
+
+      <section id="chatPanel" class="chat-panel hidden">
+        <aside class="sidebar">
+          <div class="profile">
+            <div class="avatar" id="selfAvatar">我</div>
+            <div>
+              <div id="selfName" class="self-name">未登录</div>
+              <div id="connectStatus" class="connect-status">在线</div>
+            </div>
+          </div>
+          <div class="friend-tools">
+            <div class="section-title">我的好友</div>
+            <div class="add-friend">
+              <input id="friendInput" placeholder="输入用户名发送好友申请" />
+              <button id="addFriendBtn">申请</button>
+            </div>
+            <div id="friendStatus" class="friend-status"></div>
+            <div id="friendRequestList" class="friend-request-list"></div>
+          </div>
+          <div class="group-tools">
+            <div class="section-title">我的群聊</div>
+            <div class="create-group">
+              <input id="groupNameInput" placeholder="输入群聊名称" />
+              <input id="groupMembersInput" placeholder="成员用户名，用逗号分隔" />
+              <button id="createGroupBtn">创建</button>
+            </div>
+            <div id="groupStatus" class="group-status"></div>
+          </div>
+          <div id="conversationList" class="conversation-list"></div>
+        </aside>
+
+        <section class="conversation">
+          <header class="conversation-header">
+            <div>
+              <h2 id="chatTitle">公共聊天室</h2>
+              <span id="chatSubtitle">选择左侧用户开始私聊</span>
+            </div>
+            <div class="header-actions">
+              <button id="inviteMemberBtn" class="ghost hidden">邀请成员</button>
+              <button id="leaveGroupBtn" class="ghost hidden">退群</button>
+              <button id="disbandGroupBtn" class="ghost hidden">解散群</button>
+              <button id="historyBtn" class="ghost">查看/搜索历史</button>
+            </div>
+          </header>
+
+          <div id="messages" class="messages"></div>
+
+          <div class="transfer">
+            <span id="transferText">文件传输进度：空闲</span>
+            <progress id="transferProgress" value="0" max="100"></progress>
+          </div>
+
+          <footer class="composer">
+            <input id="fileInput" type="file" hidden />
+            <button id="fileBtn" class="ghost">文件</button>
+            <textarea id="messageInput" placeholder="输入消息，Enter 发送，Shift + Enter 换行"></textarea>
+            <button id="sendBtn">发送</button>
+          </footer>
+        </section>
+      </section>
+    </main>
+
+    <dialog id="historyDialog">
+      <div class="dialog-header">
+        <h3>聊天历史</h3>
+        <button id="closeHistoryBtn">关闭</button>
+      </div>
+      <div class="history-search">
+        <input id="keywordInput" placeholder="输入关键词搜索，留空查看全部" />
+        <button id="searchHistoryBtn">搜索</button>
+      </div>
+      <div id="historyList" class="history-list"></div>
+    </dialog>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

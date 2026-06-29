@@ -1,0 +1,19 @@
+[project]
+name = "campus-systom"
+version = "0.1.0"
+description = "校园即时通信与文件传输系统（网页前端 + WebSocket 服务端）"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pywebview>=6.2.1",
+    "websockets>=16.0",
+]
+
+[dependency-groups]
+dev = [
+    "pyinstaller>=6.21.0",
+    "pytest>=8.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["test"]
